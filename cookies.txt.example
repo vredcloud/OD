@@ -1,0 +1,6 @@
+# Netscape HTTP Cookie File
+# This is a generated file! Do not edit.
+# Replace the values below with your actual cookie values
+
+.opendental.com	TRUE	/	TRUE	0	.ASPXAUTH	your_auth_token_here
+.opendental.com	TRUE	/	TRUE	0	ASP.NET_SessionId	your_session_id_here
