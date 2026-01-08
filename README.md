@@ -41,15 +41,24 @@ Save your cookie in Netscape format to `cookies.txt`:
 
 ### 2. Run the scraper
 
+**Basic usage (default 2 second delay):**
 ```bash
 ./scrape_wget.sh
+```
+
+**Custom wait time (e.g., 5 seconds for more polite scraping):**
+```bash
+WAIT_TIME=5 ./scrape_wget.sh
 ```
 
 The script will:
 - Download all pages from the help site
 - Save images, CSS, JavaScript files
 - Convert links for offline viewing
+- Wait between requests to appear as normal browsing (default: 2s with random variation)
 - Save everything to `opendental-help-offline/`
+
+**Note:** The `--random-wait` option adds random variation (0.5x to 1.5x the wait time), so a 2-second wait becomes 1-3 seconds randomly, making the scraping appear more natural.
 
 ### 3. View offline
 
@@ -143,7 +152,7 @@ The OpenDental help site may have:
 
 **Solutions:**
 - Refresh your cookie and try again
-- Use the Python script with `--delay 1.0` for slower, more reliable scraping
+- Use slower scraping: `WAIT_TIME=5 ./scrape_wget.sh` or Python with `--delay 1.0`
 - For testing, use `--max-pages 50` to download a subset first
 
 ### Links not working offline
@@ -170,10 +179,11 @@ If you used Python:
 
 ## Best Practices
 
-1. **Test first:** Use `--max-pages 50` to test with a small subset
-2. **Be polite:** Use a reasonable delay (0.5-1 second) to avoid overloading the server
-3. **Cookie freshness:** Make sure your cookie is fresh before starting large downloads
-4. **Backup:** Keep a backup of your scraped content in case you need to re-scrape
+1. **Test first:** Use `--max-pages 50` (Python) to test with a small subset
+2. **Be polite:** The default 2-second delay is reasonable. For extra caution, use `WAIT_TIME=5 ./scrape_wget.sh` (wget) or `--delay 2.0` (Python)
+3. **Natural scraping:** The `--random-wait` option (wget) varies timing to appear more human-like
+4. **Cookie freshness:** Make sure your cookie is fresh before starting large downloads
+5. **Backup:** Keep a backup of your scraped content in case you need to re-scrape
 
 ## File Structure
 

@@ -26,10 +26,15 @@ fi
 # Configuration
 URL="https://opendental.com/help252/help.html"
 OUTPUT_DIR="opendental-help-offline"
+WAIT_TIME="${WAIT_TIME:-2}"  # Wait time in seconds (default: 2), can be overridden via environment variable
 
 echo -e "${YELLOW}Configuration:${NC}"
 echo "  URL: $URL"
 echo "  Output Directory: $OUTPUT_DIR"
+echo "  Wait Time: ${WAIT_TIME}s (with random variation)"
+echo ""
+echo -e "${YELLOW}Note:${NC} Using polite scraping with ${WAIT_TIME}s delay between requests"
+echo "to avoid overloading the server and appear as normal browsing."
 echo ""
 
 # Check if wget is installed
@@ -58,7 +63,7 @@ wget \
     --no-parent \
     --load-cookies=cookies.txt \
     --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" \
-    --wait=0.5 \
+    --wait=$WAIT_TIME \
     --random-wait \
     --directory-prefix="$OUTPUT_DIR" \
     --adjust-extension \
